@@ -125,7 +125,6 @@ And in the :init() function:
 	`self.Maid.TrackTesting = self.props.Core.IsTesting:Connect(function ()`
 		`self:Testing([[FUNCTION THAT UPDATES THE STATE WITH self:SetState({ Testing = true })]])`
 	`end)`
-- 
 
 - FUNCTION which is the function you add via the CoreCustomFunctions setting in the Options module. To set it up, you must add this in the table:
 
