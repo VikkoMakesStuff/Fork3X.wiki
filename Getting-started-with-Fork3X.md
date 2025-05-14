@@ -78,9 +78,11 @@ In order to add a new tool, you must:
 1. Open the Loader module.
 2. Copy this sheet of code and modify it according to your needs:
 
-`local XTool = require(CoreTools:WaitForChild 'X')`
-`Core.AssignHotkey(KEY, Core.Support.Call(Core.EquipTool, XTool));`
-`Core.AddToolButton(Core.Assets.XIcon, KEYTEXT, XTool, POSITION, SIZE)`
+```
+local XTool = require(CoreTools:WaitForChild 'X')
+Core.AssignHotkey(KEY, Core.Support.Call(Core.EquipTool, XTool));
+Core.AddToolButton(Core.Assets.XIcon, KEYTEXT, XTool, POSITION, SIZE)
+```
 
 Consider the following:
 
@@ -101,34 +103,42 @@ If you're looking to add a new button for the selection pane:
 2. Go down of the module and do a line break near the ; next to the last button Roact function.
 3. Copy-paste the following Roact function:
 
-`		XButton = new(SelectionButton, {`
-			`LayoutOrder = [Previous button's LayoutOrder + 1];`
-			`IconAssetId = ICON;`
-			`IsActive = self.state.[YOUR STATE];`
-			`OnActivated = self.props.Core.[FUNCTION];`
-			`TooltipText = '<b>[NAME]</b><br />[KEYTEXT]';`
-			`Size = UDim2.new(0.7, 0, 0.7, 0);` -- Optional
-			`Position = UDim2.new(0.175, 0, 0.15, 0);` -- Optional
-		`});`
+```
+		XButton = new(SelectionButton, {
+			LayoutOrder = [Previous button's LayoutOrder + 1];
+			IconAssetId = ICON;
+			IsActive = self.state.[YOUR STATE];
+			OnActivated = self.props.Core.[FUNCTION];
+			TooltipText = '<b>[NAME]</b><br />[KEYTEXT]';
+			Size = UDim2.new(0.7, 0, 0.7, 0); -- Optional
+			Position = UDim2.new(0.175, 0, 0.15, 0); -- Optional
+		});
+```
 
 Consider the following:
 
 - ICON is the asset ID of your Selection Button's icon.
 - YOUR STATE is a value that will update the button when used. You can add state signals from the Options module in the CoreCustomConnections function, which is used to add connections and variables that don't need to be binded. Example:
 
-`local Signal = require(Tool.Libraries.Signal)`
-`Core.IsTesting = Signal.new()`
+```
+local Signal = require(Tool.Libraries.Signal)
+Core.IsTesting = Signal.new()
+```
 
 And in the :init() function:
 
-`	self:Testing([[FUNCTION THAT UPDATES THE STATE WITH self:SetState({ Testing = true })]])`
-	`self.Maid.TrackTesting = self.props.Core.IsTesting:Connect(function ()`
-		`self:Testing([[FUNCTION THAT UPDATES THE STATE WITH self:SetState({ Testing = true })]])`
-	`end)`
+```
+	self:Testing([[FUNCTION THAT UPDATES THE STATE WITH self:SetState({ Testing = true })]])
+	self.Maid.TrackTesting = self.props.Core.IsTesting:Connect(function ()
+		self:Testing([[FUNCTION THAT UPDATES THE STATE WITH self:SetState({ Testing = true })]])
+	end)
+```
 
 - FUNCTION which is the function you add via the CoreCustomFunctions setting in the Options module. To set it up, you must add this in the table:
 
+```
 FUNCTIONNAME = {function() print("Hello world!") end, KEY}
+```
 
 - NAME which is the utility's name.
 - KEYNAME which is what's written under the selection button when hovered.
@@ -139,9 +149,11 @@ Respectively a BindableFunction (instance you can fire to trigger a function tha
 
 To add functions in the SyncModule, you can add your function in the SyncAPIExtraFunctions setting in the Options module like here:
 
+```
 	['FUNCTION'] = function (Player, Security, TheArgumentsYouMentionedWhenInvokingSyncAPI)
 		print("foo")
 	end;
+```
 
 ## Tools
 
@@ -152,43 +164,48 @@ When creating your tool, make sure of the following:
 - It must have a EquipTool() function and a UnequipTool() function.
 - It should update History when applying changes. History records are tables that are sent to another module so the user can revert actions they did. They are structured so:
 
-`function TrackChange(foo)`
+```
+local Core = require(Tool.Core)
 
-	`-- Start the record`
-	`HistoryRecord = {`
-		`Selection = Selection.Items;`
-		`-- INSERT EVERYTHING YOU NEED SUCH AS POSITIONS, BEFORE PROPERTIES, AFTER PROPERTIES, ETC...`
+function TrackChange(foo)
+
+	-- Start the record
+	HistoryRecord = {
+		Selection = Selection.Items;
+		-- INSERT EVERYTHING YOU NEED SUCH AS POSITIONS, BEFORE PROPERTIES, AFTER PROPERTIES, ETC...
 
 
-		`Unapply = function (Record)`
-			`-- Reverts this change`
+		Unapply = function (Record)
+			-- Reverts this change
 
-			`-- Select the changed parts`
-			`Selection.Replace(Record.Selection)`
-
-			`-- Send the change request`
-			`Core.SyncAPI:Invoke('FUNCTION', Record["WHATYOUNEED"]);`
-
-		`end;`
-
-		`Apply = function (Record)`
-			`-- Applies this change`
-
-			`-- Select the changed parts`
-			`Selection.Replace(Record.Selection)`
+			-- Select the changed parts
+			Selection.Replace(Record.Selection)
 
 			`-- Send the change request`
-			`Core.SyncAPI:Invoke('FUNCTION', Record["WHATYOUNEED"]);`
+			Core.SyncAPI:Invoke('FUNCTION', Record["WHATYOUNEED"]);
 
-		`end;`
+		end;
 
-	`};`
+		Apply = function (Record)
+			-- Applies this change
 
-`end;`
+			-- Select the changed parts
+			Selection.Replace(Record.Selection)
 
-`function Foo(bar)`
-	`-- DO EVERYTHING`
-	`TrackChange(bar)`
-	`-- CHANGE THE HISTORY RECORD WITH HistoryRecord["EXAMPLE"] IF NEEDED`
-	`Core.SyncAPI:Invoke('FUNCTION', Record["WHATYOUNEED"]);`
-`end;`
+			-- Send the change request
+			Core.SyncAPI:Invoke('FUNCTION', Record["WHATYOUNEED"]);
+
+		end;
+
+	};
+
+end;
+
+function Foo(bar)
+	-- DO EVERYTHING
+	TrackChange(bar)
+	-- CHANGE THE HISTORY RECORD WITH HistoryRecord["EXAMPLE"] IF NEEDED
+	Core.SyncAPI:Invoke('FUNCTION', Record["WHATYOUNEED"]);
+	Core.History.Add(HistoryRecord);
+end;
+```
