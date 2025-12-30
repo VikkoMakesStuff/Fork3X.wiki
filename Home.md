@@ -1,9 +1,7 @@
 ## Welcome to the Fork3X wiki!
 
-![fork3xlogodark](https://github.com/user-attachments/assets/554fc9dc-2b4b-4230-9fe1-b65e547ec668)
+![alt](https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/9/7/b/5/97b5d7a44cd8eec997695f573baea53a5debe695.png)
 
-This wiki is where most more manipulation-centered details are explained. This is also where you can find useful commands that can allow you to perform actions quickly such as updating the building tools, adding materialvariant previews, etc...
-
-If you're interested in modding the Fork3X for your own use, you're strongly advised to have a look at the introduction that explains how the Building Tools by F3X work, and so understand how settings input in the options module are interpretated.
+This is still a work in progress for now. It will get greatly extended when v3.2.0 will be out of early access!
 
 The wiki has been written by Vikko151.
