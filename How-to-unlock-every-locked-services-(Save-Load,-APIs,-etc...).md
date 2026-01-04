@@ -90,7 +90,7 @@ The last step is probably the easiest one. Fork3X won't send requests by default
 2. Change the following options to the value:
 	* `EnableAPIs = true;`
 	* `SearchingSecret = "[YOUR SECRET'S NAME]";` (change [YOUR SECRET'S NAME] with your secret's name obviously)
-3. Click on Play at the top and see if it works (go in Marketplace Tool and verify you have two options and that something displays)! If it doesn't, please share the error in the GitHub's Issues or in the DevForum post [here](https://devforum.roblox.com/t/fork3x-a-solo-driven-and-open-source-f3x-btools-mod-v320/3622698/82).
+3. Click on Play at the top and see if it works (go in Marketplace Tool and verify you have two options and that something displays)! If it doesn't, please share the error in the GitHub's Issues or in the DevForum post [here](https://devforum.roblox.com/t/3622698).
 
 ## Conclusion
 
