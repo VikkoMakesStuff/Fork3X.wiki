@@ -84,10 +84,10 @@ This currently isn't possible. However, with the arrival of plugin settings in v
 
 ### Wrap the whole tutorial up - Setting up Fork3X to send requests to the API key
 
-The last step is probably the easiest one. Fork3X won't send requests by default, so we'll have to tell it that he can.
+The last step is probably the easiest one. Fork3X won't send requests by default, so we'll have to tell it that it can.
 
 1. Find the building tools and open the Options script/module by double clicking on it.
-2. Change the following options to the value:
+2. Change the following options to these values:
 	* `EnableAPIs = true;`
 	* `SearchingSecret = "[YOUR SECRET'S NAME]";` (change [YOUR SECRET'S NAME] with your secret's name obviously)
 3. Click on Play at the top and see if it works (go in Marketplace Tool and verify you have two options and that something displays)! If it doesn't, please share the error in the GitHub's Issues or in the DevForum post [here](https://devforum.roblox.com/t/3622698).
