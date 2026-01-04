@@ -94,4 +94,4 @@ The last step is probably the easiest one. Fork3X won't send requests by default
 
 ## Conclusion
 
-If everything has worked correctly, you can now use every Fork3X features without any issue. This should enhance most player's experience and make Fork3X more comfortable!
+If everything has worked correctly, you can now use every Fork3X features without any issue. This should enhance most players' experience and make Fork3X more comfortable!
