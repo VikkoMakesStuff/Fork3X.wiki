@@ -19,7 +19,7 @@ In order to enable Saving/Loading, mesh extraction, and mesh sizing, it's as sim
 2. Click on the Security tab (at the left of the window, you have a lot of buttons with names like "Basic Info", "Security", ...)
 3. Enable the following:
 	* Enable Studio Access to API Services: it's all about if the game can ask stuff to servers. We need this to ask Roblox to save our builds 						and also to search meshes later.
-	* Allow Loading Third Party Assets: in order to know how big a mesh is, we need to insert it. Fork3X will NEVER insert models or scripts: everything is sandboxed, and Fork3X will return an error when submitting a model.
+	* Allow Loading Third Party Assets: in order to know how big a mesh is, we need to insert it. Fork3X will NEVER insert models or scripts: everything is sandboxed (scripts won't run), and Fork3X will return an error when submitting a model.
 
 This will allow us to unlock most features, such as mesh extraction/sizing and saving/loading.
 
