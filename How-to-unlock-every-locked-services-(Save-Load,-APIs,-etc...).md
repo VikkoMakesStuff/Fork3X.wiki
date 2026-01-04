@@ -38,7 +38,7 @@ Roblox's documentation doesn't explain how to set this up very well. This tutori
 
 1. Open Roblox on your browser, and click on "Create" at the top.
 2. Before setting up your secret, we must know WHERE to set it up.
-	* At the very best, we need to set this up on a player's profile. This is better [as explained here](https://devforum.roblox.com/t/deferred-api-key-consolidation-deprecating-group-owned-api-keys/4068530/57), even when setting this up for a group.
+	* At the very best, we need to set this up on a player's profile. This is better [as explained here](https://devforum.roblox.com/t/4068530), even when setting this up for a group.
 	* In extreme cases, you can set up the API key on your group. Be aware that this is unrecommended by Roblox.
 3. Once you decided where you want to set up your key, click the dropdown under under the Roblox Creator title (top left), and choose your account/group.
 4. Click on "All Tools" (last option in the sidebar), and click on "API keys"
