@@ -33,7 +33,7 @@ This is why we must tell Fork3X whether it can search meshes to prevent errors. 
 
 ### Setting up the API key
 
-Roblox's documentation doesn't explain very well how to set this up. This tutorial will attempt to make this clearer for most people.
+Roblox's documentation doesn't explain how to set this up very well. This tutorial will attempt to make this clearer for most people.
 
 
 1. Open Roblox on your browser, and click on "Create" at the top.
