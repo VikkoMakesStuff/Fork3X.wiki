@@ -11,7 +11,7 @@ Roblox sadly doesn't let Fork3X do this in a first time. This tutorial attempts 
 
 ## (Easy) Enable the required settings to make most things work
 
-If you don't know what's an API, don't worry because this first part doesn't require us to dive into nerdy stuff for now. 🤓
+If you don't know what's an API, don't worry because this first part doesn't require us to dive into nerdy stuff for now.
 
 In order to enable Saving/Loading, mesh extraction, and mesh sizing, it's as simple as:
 
@@ -23,9 +23,9 @@ In order to enable Saving/Loading, mesh extraction, and mesh sizing, it's as sim
 
 This will allow us to unlock most features, such as mesh extraction/sizing and saving/loading.
 
-## (Advanced) Allow Fork3X to search meshes 🌐
+## (Advanced) Allow Fork3X to search meshes
 
-This is something tough that will require us more steps. 🤓
+This is something tough that will require us more steps.
 
 You can't execute some code alone to search meshes. You will need to ask a server that's allowed to do it to give you information.
 
@@ -53,7 +53,7 @@ We have now created our API key that's ready to be used in-game. Note that if th
 
 To prevent malicious actors, Roblox asks us a secret to confirm the request comes from a game on Roblox, and not anyone else that could apply unwanted changes.
 
-A secret is like a key to open a door (the server to which we want to ask *"Can I have a list of MeshParts, please?"*). You cannot use any key to open that door, and the one "shape" of the key is actually the text we saved before. 🔑
+A secret is like a key to open a door (the server to which we want to ask *"Can I have a list of MeshParts, please?"*). You cannot use any key to open that door, and the one "shape" of the key is actually the text we saved before.
 
 In order to set up your secret, you need to do the following:
 
