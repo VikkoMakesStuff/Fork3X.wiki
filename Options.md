@@ -2,58 +2,87 @@ PS: If you have no ideas on how you change options in Fork3X, it's the script na
 
 ## Communication
 
-### WebhookModule: *{}*
+### WebhookModule
+**Type:** *{}*
+
 Module that handles webhook communication. It may get deprecated in the future as it isn't a necessary option for moderation.
 
 **Default:** `require(Tool:WaitForChild("Libraries"):WaitForChild("CommunicationBridge"))`
 
 ## Security
 
-### LagFriendlyPartLimit: *number*
+### LagFriendlyPartLimit
+
+**Type:** *number*
+
 Defines the number of lag-friendly elements (parts with particle emitters or unanchored parts) Fork3X before flagging the action as a bad behaviour.
 
 **Default:** `math.huge`
 
-### DisallowHumanoidUngrouping: *boolean (true or false)*
+### DisallowHumanoidUngrouping
+
+**Type:** *boolean (true or false)*
+
 Determines whether Fork3X flags ungrouping a model that contains a humanoid as a bad behaviour. Enabling this prevents trolls from ungrouping players or NPCs in order to create a death loop.
 
 **Default:** `false`
 
-### MaxNormalMeshSize: *number*
+### MaxNormalMeshSize
+
+**Type:** *number*
+
 When the user is changing the size of a **normal mesh (block, sphere, etc... anything that's not "File")**, Fork3X makes sure that the estimated mesh's size (obtained by doing the mesh's size * the part's size) isn't greater than ± the given value when TriggerBadBehaviorForNormalMeshes is set to `true`.
 
 This prevents users from creating visual glitches by putting meshes to immoderate sizes.
 
 **Default:** `10240`
 
-### TriggerBadBehaviorForNormalMeshes: *boolean*
+### TriggerBadBehaviorForNormalMeshes
+**Type:** *boolean*
+
 Determines whether Fork3X should flag a mesh resize that's beyond the MaxNormalMeshSize setting as a bad behaviour.
 
 **Default:** `false`
 
-### MaxFileMeshSize: *number*
+### MaxFileMeshSize
+
+**Type:** *number*
+
 When the user is changing the size of a **file mesh**, make sure that the estimated mesh's size isn't greater than ± the given value when TriggerBadBehaviorForFileMeshes is set to `true`.
 
 The mesh's estimated size will be accurate to the actual size when BetterMeshSizeControl is enabled. When not applicable, Fork3X will estimate the size as the mesh's size * 2048 (2048 being the biggest size a part can have).
 
-### TriggerBadBehaviorForFileMeshes: *boolean*
+### TriggerBadBehaviorForFileMeshes
+
+**Type:** *boolean*
+
 Determines whether Fork3X should flag a mesh resize that's beyond the MaxFileMeshSize setting as a bad behaviour.
 
 **Default:** `false`
 
-### BlacklistImages: *boolean*
+### BlacklistImages
+
+**Type:** *boolean*
+
 When enabled, Fork3X will fire the function BadBehaviorFunction (it's a setting) to make sure the submitted image is safe.
 
 By default, it should block most images that are typical from DDoS attacks.
 
-### OnlySelectInWorkspace: *boolean*
+**Default:** `false`
+
+### OnlySelectInWorkspace
+
+**Type:** *boolean*
+
 When enabled, Fork3X will perceive any attempt of applying changes to modify objects out of Workspace (your world, this is where you put your parts) as a bad behaviour.
 
 Although it may seem like a helpful feature, it has caused a lot of issues in the past, hence why it is disabled by default. If, when enabling this, your building tools cause issues, please fill in an issue so I can try to fix this issue.
 
 **Default:** `false`
 
-### GetScope: *function*
+### GetScope
+
+**Type:** *function*
 
 This function returns the place where the building tools will be able create, select, or find objects in the explorer.
 
