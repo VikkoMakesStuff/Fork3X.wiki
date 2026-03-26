@@ -86,7 +86,7 @@ Although it may seem like a helpful feature, it has caused a lot of issues in th
 
 This function returns the place where the building tools will be able create, select, or find objects in the explorer.
 
-If you have content that's essential for the game's proper functioning, you might want to create a folder in which the builds' parts will be put, and change workspace to workspace[NAME OF YOUR FOLDER] (NAME OF YOUR FOLDER is the name your gave to the folder).
+If you have content that's essential for the game's proper functioning, you might want to create a folder in which the builds' parts will be put, and change workspace to workspace[NAME OF YOUR FOLDER] (NAME OF YOUR FOLDER is the name you gave to the folder).
 
 Note that some parts of the building tools still didn't get converted to respect this setting. This issue should be gone in v3.2.1.
 
