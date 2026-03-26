@@ -90,6 +90,9 @@ If you have content that's essential for the game's proper functioning, you migh
 
 Note that some parts of the building tools still didn't get converted to respect this setting. This issue should be gone in v3.2.1.
 
+> [!CAUTION]
+> As forementioned, this function should be able to work on the client **AND on the server as well!!!** Remember to use `RunService:IsServer()` to adapt your code depending on whether the function is called by the server. <br /><br />If your code absolutely cannot run on the server, you must create a *LocalScript* on the client that will run your code (`RemoteFunction.OnClientInvoke = YOUR_CURRENT_FUNCTION`), and put a *RemoteFunction* in ReplicatedStorage that will be in measure of sharing the result of the function.<br /><br />Note this solution is **slow**, so always attempt to find a workaround instead of using this procedure.
+
 **Default:** 
 ```luau
 function()
