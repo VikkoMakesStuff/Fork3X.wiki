@@ -1,6 +1,8 @@
 PS: If you have no ideas on how you change options in Fork3X, it's the script named "Options" in Fork3X's files. Just double click the script in order to open it.
 
-## Communication
+## [DEPRECATED] Communication
+
+<details><summary>This category is deprecated. Click here to check its options</summary>
 
 ### WebhookModule
 **Type:** *{}*
@@ -8,6 +10,8 @@ PS: If you have no ideas on how you change options in Fork3X, it's the script na
 Module that handles webhook communication. It may get deprecated in the future as it isn't a necessary option for moderation.
 
 **Default:** `require(Tool:WaitForChild("Libraries"):WaitForChild("CommunicationBridge"))`
+
+</details>
 
 ## Security
 
@@ -70,9 +74,24 @@ By default, it should block most images that are typical from DDoS attacks.
 
 **Default:** `false`
 
-### OnlySelectInWorkspace
+### **[DEPRECATED]** OnlySelectInWorkspace
 
 **Type:** *boolean*
+
+> [!WARNING]
+> As forementioned, OnlySelectInWorkspace has been superseded by GetScope (to give a location according to the player who uses the building tools) and AllowedLocations (that also allows other, definite locations to be used instead).
+> <br /><br />You can substitute `OnlySelectInWorkspace = true` with: <br /><br />
+> **GetScope:**
+> ```luau
+> GetScope = function(Player) 
+> 	return workspace
+> end
+> ```
+> **AllowedLocations:**
+> ```luau
+> AllowedLocations = {workspace} 
+> ```
+> Be reassured that OnlySelectInWorkspace will always be functional.
 
 When enabled, Fork3X will perceive any attempt of applying changes to modify objects out of Workspace (your world, this is where you put your parts) as a bad behaviour.
 
@@ -83,8 +102,11 @@ Although it may seem like a helpful feature, it has caused a lot of issues in th
 ### GetScope
 
 **Type:** *function*
+```luau
+GetScope: (Player: Player) -> Instance
+```
 
-This function returns the place where the building tools will be able create, select, or find objects in the explorer.
+This function returns the place where the building tools will be able create, select, or find objects in the explorer. In v3.2.1, an optional Player argument has been added to simplify the use of this function.
 
 If you have content that's essential for the game's proper functioning, you might want to create a folder in which the builds' parts will be put, and change workspace to workspace[NAME OF YOUR FOLDER] (NAME OF YOUR FOLDER is the name you gave to the folder).
 
@@ -95,10 +117,18 @@ Note that some parts of the building tools still didn't get converted to respect
 
 **Default:** 
 ```luau
-function()
+function(Player)
 	return workspace
 end,
 ```
+
+### AllowedLocations
+
+**Type: table ({})** 
+```luau
+AllowedLocations: { [number]: string }
+```
+
 
 ---
 
