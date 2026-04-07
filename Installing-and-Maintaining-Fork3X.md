@@ -134,7 +134,7 @@ Starting from v3.2.0.5, you'll get notified whenever a new version releases. Sta
 
 ## Installing a newer version of Fork3X
 
-Follow the instructions here to install the latest version of Fork3X, and insert the tools inside your game.
+Follow the instructions [here](https://github.com/VikkoMakesStuff/Fork3X/wiki/Installing-and-Maintaining-Fork3X#getting-fork3x) to install the latest version of Fork3X, and insert the tools inside your game.
 
 ### With the tools
 
@@ -142,4 +142,4 @@ If you edited the Options module, just delete the Options module inside the new 
 
 ### With the plugin
 
-The plugin doesn't depend on the Options module. You can just do the same as you did here while making sure you replace the file you saved previously.
+The plugin doesn't depend on the Options module. You can just do the same as you did [here](https://github.com/VikkoMakesStuff/Fork3X/wiki/Installing-and-Maintaining-Fork3X#4-if-you-want-to-install-fork3x-as-a-plugin) while making sure you replace the file you saved previously.
