@@ -1,4 +1,4 @@
-## Welcome to Fork3X's wiki!
+## Welcome to the Fork3X wiki!
 
 <img width="256" height="256" alt="fork3xtransparent" src="https://github.com/user-attachments/assets/c79cab95-49d5-444d-9c76-618e526f2b52" />
 
