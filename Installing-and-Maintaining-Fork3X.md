@@ -121,7 +121,7 @@ Here are some more yet extremely useful options to port your current system to F
 > - **ExtraSyncAPIFunctions:** If you added extra tools or added stuff inside SyncModule.Actions, you can add it here as well. Just like CustomCoreFunctions, the two first arguments are always the Player and the Security module. However, the SyncModule will get a new architecture in v3.2.2, which will allow better access to the SyncModule, so feel free to replace directly the functions inside the SyncModule in the meantime.
 - If you added custom tools, make sure to have transferred the SyncModule function as forementioned and also to have added your tools to the Loader module. At the moment, extra tools cannot be added via the Options module, so you'll have to do this each time there's an update. This will however change in v3.2.3.
 > [!TIP]
-> Are you icons too big? Three new parameters got added to the Core.AddToolButton function! They're respective the icon's size, position, and AnchorPoint! Feel free to adjust them to make your icons more consistent.
+> Are you icons too big? Three new parameters got added to the Core.AddToolButton function! They're respectively the icon's size, position, and AnchorPoint! Feel free to adjust them to make your icons more consistent.
 - You can ask for help: If you're running into issues when porting, the creator of Fork3X is always available to help. Feel free to hit them up if you need an answer to a question or if you encounter a roadblock when porting.
 
 # Updating Fork3X
