@@ -50,7 +50,7 @@ On Windows (this doesn't work on Linux as Vinegar is a flatpak file), the same c
 
 Fork3X's test place is open-source as well to allow people who are unfamiliar with GitHub to have Fork3X.
 
-You can open it in Studio by pressing the three dots next to the game's title, then Edit in Roblox.
+You can open it in Studio by pressing the three dots next to the game's title, then Edit in Studio.
 
 <img width="318" height="84" alt="Place" src="https://github.com/user-attachments/assets/ab80e546-1950-46c4-be12-5764407fc638" />
 
@@ -68,7 +68,7 @@ By right clicking on the tools you want and pressing "Copy" or pressing Ctrl+C (
 
 ## If you're making a new game / have a game without having edited F3X
 
-When making a new game from scratch or simply replace the original Building Tools, there is no problem in simply using Fork3X just like you inserted it. However, Fork3X has a great bunch of settings you can change in order to make your game/experience safer, more comfortable, and easier to manage.
+When making a new game from scratch or replacing the original Building Tools, there is no problem in simply using Fork3X out of the box. However, Fork3X has a great bunch of settings you can change in order to make your game/experience safer, more comfortable, and easier to manage.
 
 ### Finding the Options module
 
