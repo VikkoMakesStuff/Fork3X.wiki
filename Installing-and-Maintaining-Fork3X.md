@@ -128,7 +128,7 @@ Here are some more yet extremely useful options to port your current system to F
 
 As time passes, Fork3X gets updates that introduce new features, patches, and also security fixes.
 
-This is why it's always important to have the latest version of Fork3X to keep your game safe from DDoS attacks (older version before v3.2.0 have very dangerous flaws, so if you read this while you have an older version, it's time to update).
+This is why it's always important to have the latest version of Fork3X to keep your game safe from DDoS attacks (older versions before v3.2.0 have very dangerous flaws, so if you read this and have an older version, it's time to update).
 
 Starting from v3.2.0.5, you'll get notified whenever a new version releases. Starting from v3.2.0.8, you can also see what's new inside the update to see if it's worth updating.
 
