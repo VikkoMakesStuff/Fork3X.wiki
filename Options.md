@@ -1,4 +1,4 @@
-PS: If you have no ideas on how you change options in CMNt, it's the script named "Options" in CMNt's files. Just double click the script in order to open it.
+PS: If you have no ideas on how you change options in Fork3X, it's the script named "Options" in Fork3X's files. Just double click the script in order to open it.
 
 ## [DEPRECATED] Communication
 
@@ -19,7 +19,7 @@ Module that handles webhook communication. It may get deprecated in the future a
 
 **Type:** *number*
 
-Defines the number of lag-friendly elements (parts with particle emitters or unanchored parts) CMNt before flagging the action as a bad behaviour.
+Defines the number of lag-friendly elements (parts with particle emitters or unanchored parts) Fork3X before flagging the action as a bad behaviour.
 
 **Default:** `math.huge`
 
@@ -27,7 +27,7 @@ Defines the number of lag-friendly elements (parts with particle emitters or una
 
 **Type:** *boolean (true or false)*
 
-Determines whether CMNt flags ungrouping a model that contains a humanoid as a bad behaviour. Enabling this prevents trolls from ungrouping players or NPCs in order to create a death loop.
+Determines whether Fork3X flags ungrouping a model that contains a humanoid as a bad behaviour. Enabling this prevents trolls from ungrouping players or NPCs in order to create a death loop.
 
 **Default:** `false`
 
@@ -35,7 +35,7 @@ Determines whether CMNt flags ungrouping a model that contains a humanoid as a b
 
 **Type:** *number*
 
-When the user is changing the size of a **normal mesh (block, sphere, etc... anything that's not "File")**, CMNt makes sure that the estimated mesh's size (obtained by doing the mesh's size * the part's size) isn't greater than ± the given value when TriggerBadBehaviorForNormalMeshes is set to `true`.
+When the user is changing the size of a **normal mesh (block, sphere, etc... anything that's not "File")**, Fork3X makes sure that the estimated mesh's size (obtained by doing the mesh's size * the part's size) isn't greater than ± the given value when TriggerBadBehaviorForNormalMeshes is set to `true`.
 
 This prevents users from creating visual glitches by putting meshes to immoderate sizes.
 
@@ -44,7 +44,7 @@ This prevents users from creating visual glitches by putting meshes to immoderat
 ### TriggerBadBehaviorForNormalMeshes
 **Type:** *boolean*
 
-Determines whether CMNt should flag a mesh resize that's beyond the MaxNormalMeshSize setting as a bad behaviour.
+Determines whether Fork3X should flag a mesh resize that's beyond the MaxNormalMeshSize setting as a bad behaviour.
 
 **Default:** `false`
 
@@ -54,13 +54,13 @@ Determines whether CMNt should flag a mesh resize that's beyond the MaxNormalMes
 
 When the user is changing the size of a **file mesh**, make sure that the estimated mesh's size isn't greater than ± the given value when TriggerBadBehaviorForFileMeshes is set to `true`.
 
-The mesh's estimated size will be accurate to the actual size when BetterMeshSizeControl is enabled. When not applicable, CMNt will estimate the size as the mesh's size * 2048 (2048 being the biggest size a part can have).
+The mesh's estimated size will be accurate to the actual size when BetterMeshSizeControl is enabled. When not applicable, Fork3X will estimate the size as the mesh's size * 2048 (2048 being the biggest size a part can have).
 
 ### TriggerBadBehaviorForFileMeshes
 
 **Type:** *boolean*
 
-Determines whether CMNt should flag a mesh resize that's beyond the MaxFileMeshSize setting as a bad behaviour.
+Determines whether Fork3X should flag a mesh resize that's beyond the MaxFileMeshSize setting as a bad behaviour.
 
 **Default:** `false`
 
@@ -68,7 +68,7 @@ Determines whether CMNt should flag a mesh resize that's beyond the MaxFileMeshS
 
 **Type:** *boolean*
 
-When enabled, CMNt will fire the function BadBehaviorFunction (it's a setting) to make sure the submitted image is safe.
+When enabled, Fork3X will fire the function BadBehaviorFunction (it's a setting) to make sure the submitted image is safe.
 
 By default, it should block most images that are typical from DDoS attacks.
 
@@ -93,7 +93,7 @@ By default, it should block most images that are typical from DDoS attacks.
 > ```
 > Be reassured that OnlySelectInWorkspace will always be functional.
 
-When enabled, CMNt will perceive any attempt of applying changes to modify objects out of Workspace (your world, this is where you put your parts) as a bad behaviour.
+When enabled, Fork3X will perceive any attempt of applying changes to modify objects out of Workspace (your world, this is where you put your parts) as a bad behaviour.
 
 Although it may seem like a helpful feature, it has caused a lot of issues in the past, hence why it is disabled by default. If, when enabling this, your building tools cause issues, please fill in an issue so I can try to fix this issue.
 
