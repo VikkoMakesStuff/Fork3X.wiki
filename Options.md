@@ -1,10 +1,10 @@
 PS: If you have no ideas on how you change options in Fork3X, it's the script named "Options" in Fork3X's files. Just double click the script in order to open it.
 
-## [DEPRECATED] Communication
+# [DEPRECATED] Communication
 
 <details><summary>This category is deprecated. Click here to check its options</summary>
 
-### WebhookModule
+## WebhookModule
 **Type:** *{}*
 
 Module that handles webhook communication. It may get deprecated in the future as it isn't a necessary option for moderation.
@@ -13,9 +13,9 @@ Module that handles webhook communication. It may get deprecated in the future a
 
 </details>
 
-## Security
+# Security
 
-### LagFriendlyPartLimit
+## LagFriendlyPartLimit
 
 **Type:** *number*
 
@@ -23,7 +23,7 @@ Defines the number of lag-friendly elements (parts with particle emitters or una
 
 **Default:** `math.huge`
 
-### DisallowHumanoidUngrouping
+## DisallowHumanoidUngrouping
 
 **Type:** *boolean (true or false)*
 
@@ -31,7 +31,7 @@ Determines whether Fork3X flags ungrouping a model that contains a humanoid as a
 
 **Default:** `false`
 
-### MaxNormalMeshSize
+## MaxNormalMeshSize
 
 **Type:** *number*
 
@@ -41,14 +41,14 @@ This prevents users from creating visual glitches by putting meshes to immoderat
 
 **Default:** `10240`
 
-### TriggerBadBehaviorForNormalMeshes
+## TriggerBadBehaviorForNormalMeshes
 **Type:** *boolean*
 
 Determines whether Fork3X should flag a mesh resize that's beyond the MaxNormalMeshSize setting as a bad behaviour.
 
 **Default:** `false`
 
-### MaxFileMeshSize
+## MaxFileMeshSize
 
 **Type:** *number*
 
@@ -56,7 +56,7 @@ When the user is changing the size of a **file mesh**, make sure that the estima
 
 The mesh's estimated size will be accurate to the actual size when BetterMeshSizeControl is enabled. When not applicable, Fork3X will estimate the size as the mesh's size * 2048 (2048 being the biggest size a part can have).
 
-### TriggerBadBehaviorForFileMeshes
+## TriggerBadBehaviorForFileMeshes
 
 **Type:** *boolean*
 
@@ -64,7 +64,7 @@ Determines whether Fork3X should flag a mesh resize that's beyond the MaxFileMes
 
 **Default:** `false`
 
-### BlacklistImages
+## BlacklistImages
 
 **Type:** *boolean*
 
@@ -74,7 +74,7 @@ By default, it should block most images that are typical from DDoS attacks.
 
 **Default:** `false`
 
-### **[DEPRECATED]** OnlySelectInWorkspace
+## **[DEPRECATED]** OnlySelectInWorkspace
 
 **Type:** *boolean*
 
@@ -91,7 +91,7 @@ By default, it should block most images that are typical from DDoS attacks.
 > ```luau
 > AllowedLocations = {workspace} 
 > ```
-> Be reassured that OnlySelectInWorkspace will always be functional.
+> Be reassured that OnlySelectInWorkspace will always remain functional.
 
 When enabled, Fork3X will perceive any attempt of applying changes to modify objects out of Workspace (your world, this is where you put your parts) as a bad behaviour.
 
@@ -99,7 +99,7 @@ Although it may seem like a helpful feature, it has caused a lot of issues in th
 
 **Default:** `false`
 
-### GetScope
+## GetScope
 
 **Type:** *function*
 ```luau
@@ -122,13 +122,111 @@ function(Player)
 end,
 ```
 
-### AllowedLocations
+## AllowedLocations
 
 **Type: table ({})** 
 ```luau
 AllowedLocations: { [number]: string }
 ```
 
+This setting allows fixed locations to be whitelisted by Fork3X, compared to GetScope which, as a function, can return a different location according to various factors.
+
+**Default:** {}
+
+# Modifications
+
+## CustomCoreFunctions
+
+**Type: dictionary ( {["foo"] = any} )** 
+```luau
+--						              function with Core 
+--						              ↓ module as 1st argument  			↓ Keybind (optional 2nd value)
+CustomCoreFunctions: { [string]: { [number]: (Core, any) -> any | Enum.KeyCode | string | { Enum.KeyCode | string } } }
+```
+
+Adds or modifies the given functions to the Core module in a more intuitive way than CustomCoreConnections, which runs a function that interacts directly with the Core module and so may not be very intuitive in order to add or modify functions in it.
+
+As highlighted by the option's type, the option expects the following when adding a function:
+- **The function's name as a key:** If you're looking to **add** a function, make sure this name isn't already used by the Core module. Else, the tools may not work properly.
+- **A table as a value, with the following inside:**
+> - **A function at the first index, with the Core module as the first argument.** The other arguments can be anything and can be as many as needed. Feel free to explore the Core module and see if there might be anything useful to your function.
+> - **An optional hotkey at the second index.** It can be the key's KeyCode Enum (Enum.KeyCode[KEY]) or name (KEY), or a table with multiple KeyCode Enums or names. Using Shift or Ctrl as a key name will directly assign both left and right keys.
+
+Here is an example of a simple function:
+```luau
+CustomCoreFunctions = {
+	SayHi = {
+		-- Function
+		function(Core)
+			print("hi")
+		end,
+
+		-- Keybind
+		{"Shift", "E"}
+	}
+},
+```
+
+Putting this as the CustomCoreFunctions setting will print "hi" whenever a player presses Shift and E at the same time.
+
+If you're willing to **run** code inside the Core module, prefer using `CustomCoreConnections`, which runs a function with the Core module as the first argument and lets complete freedom to the developer(s) to modify the Core module
+
+**Default:** {}
+
+## CustomCoreConnections
+
+**Type: function** 
+```luau
+CustomCoreConnections: (Core: {}, any)
+```
+
+A function the Core module runs after initialisation. This allows the developer(s) to have direct access to the Core module, which can be extremely useful to bind actions to what happens in the Core module ([LPI](https://www.roblox.com/games/391104146)'s sound when selecting objects e. g.)
+
+Although it may be tempting to add or/and modify functions thanks to CustomCoreConnections, using CustomCoreFunctions in tandem to this may be cleaner and more intuitive. However, if you're looking to use local variables with custom functions, CustomCoreConnections may be a better option.
+
+**Default:**
+```luau
+CustomCoreConnections = function(Core)
+end,
+```
+
+## [SUPERSEDED] ExtraSyncAPIFunctions
+
+> [!WARNING]
+> Starting from v3.2.2, ExtraSyncAPIFunctions has been superseded by CustomSyncModuleFunctions (to modify the available actions WITH complete access to the SyncModule, which used to be impossible before) and CustomSyncModuleConnections (to run a function inside the SyncModule, useful for BTools logs), and should no longer be used in new works
+><br /><br />Reminder that to prevent false positives, glitches, and such, any object created by Fork3X must be added to the (SyncModule.)CreatedInstances and (SyncModule.)LastParents tables. This is **impossible** with ExtraSyncAPIFunctions, ending up into unsatisfying and buggy results. This is why this function has been superseded with a more viable alternative.
+
+**Type: dictionary ( [FUNCTIONNAME] = function )** 
+```luau
+ExtraSyncAPIFunctions: { [string]: (Player: Player, Security: {}, any) }
+```
+
+Adds new functions to the available SyncAPI's actions (aka the function that runs when invoking the SyncAPI `BindableFunction`). The function's name is the key (the FUNCTIONNAME in the type), and the function must be set as the value. When run, both first arguments will automatically be the current Player and the Security module. 
+
+**Default:**
+```luau
+ExtraSyncAPIFunctions = {},
+end,
+```
+
+## [SUPERSEDED] ExtraSyncAPIFunctions
+
+> [!WARNING]
+> Starting from v3.2.2, ExtraSyncAPIFunctions has been superseded by CustomSyncModuleFunctions (to modify the available actions WITH complete access to the SyncModule, which used to be impossible before) and CustomSyncModuleConnections (to run a function inside the SyncModule, useful for BTools logs), and should no longer be used in new works
+><br /><br />Reminder that to prevent false positives, glitches, and such, any object created by Fork3X must be added to the (SyncModule.)CreatedInstances and (SyncModule.)LastParents tables. This is **impossible** with ExtraSyncAPIFunctions, ending up into unsatisfying and buggy results. This is why this function has been superseded with a more viable alternative.
+
+**Type: dictionary ( [FUNCTIONNAME] = function )** 
+```luau
+ExtraSyncAPIFunctions: { [string]: (Player: Player, Security: {}, any) }
+```
+
+Adds new functions to the available SyncAPI's actions (aka the function that runs when invoking the SyncAPI `BindableFunction`). The function's name is the key (the FUNCTIONNAME in the type), and the function must be set as the value. When run, both first arguments will automatically be the current Player and the Security module. 
+
+**Default:**
+```luau
+ExtraSyncAPIFunctions = {},
+end,
+```
 
 ---
 
