@@ -228,6 +228,69 @@ ExtraSyncAPIFunctions = {},
 end,
 ```
 
+## [UNAVAILABLE] CustomSyncModuleFunctions
+
+> [!NOTE]
+> This option is going to be added in v3.2.2, which hasn't released. It isn't available at the moment.
+
+**Type: dictionary ( {[FUNCTIONNAME] = any} )** 
+```luau
+CustomSyncModuleFunctions: { [string]: ( SyncModule: {}, any ) }
+```
+
+Adds new functions to the available SyncAPI's actions (aka the function that runs when invoking the SyncAPI `BindableFunction`). The function's name is the key (the FUNCTIONNAME in the type), and the function must be set as the value. When run, the first argument will automatically be the SyncModule.
+
+When creating a function here, always make sure of the following:
+
+- **To prevent bugs, anything created by Fork3X must be tracked.** This can be done by adding the object into the SyncModule.CreatedInstances and SyncModule.LastParents dictionaries.
+> - To insert an object into the SyncModule.CreatedInstances dictionary, do `SyncModule.CreatedInstances[Object] = Object`. This means the object must be the key and the value as well.
+> - To insert an object into the SyncModule.LastParents dictionary, do `SyncModule.LastParents[Object] = Object.Parent`. This means the object must be the key and its parent the value.
+- **If necessary and according to the context, always run the following code at the start of the code:**
+```luau
+
+-- Check if items modifiable (can be anything)
+if not SyncModule.CanModifyItems(Items) then
+	return
+end
+
+-- Check if parts intruding into private areas (if there are parts)
+local Parts = SyncModule.GetPartsFromSelection(Items)
+local AreaPermissions = SyncModule.Security.GetPermissions(SyncModule.Security.GetSelectionAreas(Parts), SyncModule.Player)
+
+if SyncModule.Security.ArePartsViolatingAreas(Parts, SyncModule.Player, true, AreaPermissions) then
+	return
+end
+
+```
+
+**Default:**
+```luau
+CustomSyncModuleFunctions = {},
+end,
+```
+
+## [UNAVAILABLE] CustomSyncModuleConnections
+
+> [!NOTE]
+> This option is going to be added in v3.2.2, which hasn't released. It isn't available at the moment.
+
+**Type: function** 
+```luau
+CustomSyncModuleConnections: (SyncModule: {}, any)
+```
+
+A function the SyncModule runs after initialisation. This allows the developer(s) to have direct access to the SyncModule, which can be extremely useful to bind actions to what happens in the SyncModule.
+
+A common use case is to make a BTools Log. Thanks to the SyncModule.OnActionTriggered Signal, the CustomSyncModuleConnections function can know when, which and how a function was run, allowing the server to accurately track what happens and so keep track on what happens.
+
+Although it may be tempting to add or/and modify functions thanks to CustomSyncModuleConnections, using CustomSyncModuleFunctions in tandem to this may be cleaner and more intuitive. However, if you're looking to use local variables with custom functions, CustomSyncModuleConnections may be a better option.
+
+**Default:**
+```luau
+CustomSyncModuleConnections = function(SyncModule)
+end,
+```
+
 ---
 
 This wiki page is still in development! New options will get added in the future, so be patient. If you want to contribute, feel free to create a thread in Discussions -> Wiki!
