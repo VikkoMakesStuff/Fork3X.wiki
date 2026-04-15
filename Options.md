@@ -209,25 +209,6 @@ ExtraSyncAPIFunctions = {},
 end,
 ```
 
-## [SUPERSEDED] ExtraSyncAPIFunctions
-
-> [!WARNING]
-> Starting from v3.2.2, ExtraSyncAPIFunctions has been superseded by CustomSyncModuleFunctions (to modify the available actions WITH complete access to the SyncModule, which used to be impossible before) and CustomSyncModuleConnections (to run a function inside the SyncModule, useful for BTools logs), and should no longer be used in new works
-><br /><br />Reminder that to prevent false positives, glitches, and such, any object created by Fork3X must be added to the (SyncModule.)CreatedInstances and (SyncModule.)LastParents tables. This is **impossible** with ExtraSyncAPIFunctions, ending up into unsatisfying and buggy results. This is why this function has been superseded with a more viable alternative.
-
-**Type: dictionary ( [FUNCTIONNAME] = function )** 
-```luau
-ExtraSyncAPIFunctions: { [string]: (Player: Player, Security: {}, any) }
-```
-
-Adds new functions to the available SyncAPI's actions (aka the function that runs when invoking the SyncAPI `BindableFunction`). The function's name is the key (the FUNCTIONNAME in the type), and the function must be set as the value. When run, both first arguments will automatically be the current Player and the Security module. 
-
-**Default:**
-```luau
-ExtraSyncAPIFunctions = {},
-end,
-```
-
 ## [UNAVAILABLE] CustomSyncModuleFunctions
 
 > [!NOTE]
