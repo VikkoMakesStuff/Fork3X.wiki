@@ -209,11 +209,7 @@ ExtraSyncAPIFunctions = {},
 end,
 ```
 
-## [UNAVAILABLE] CustomSyncModuleFunctions
-
-> [!NOTE]
-> This option is going to be added in v3.2.2, which hasn't released. It isn't available at the moment.
-
+## CustomSyncModuleFunctions
 **Type: dictionary ( {[FUNCTIONNAME] = any} )** 
 ```luau
 CustomSyncModuleFunctions: { [string]: ( SyncModule: {}, any ) }
@@ -250,10 +246,7 @@ CustomSyncModuleFunctions = {},
 end,
 ```
 
-## [UNAVAILABLE] CustomSyncModuleConnections
-
-> [!NOTE]
-> This option is going to be added in v3.2.2, which hasn't released. It isn't available at the moment.
+## CustomSyncModuleConnections
 
 **Type: function** 
 ```luau
